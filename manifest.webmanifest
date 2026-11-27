@@ -1,0 +1,9 @@
+{
+  "name": "Rahmouni Anesthésie Pro",
+  "short_name": "Rahmouni Pro",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#030a17",
+  "theme_color": "#06152d",
+  "description": "Prototype éducatif de tableau de bord d'anesthésie"
+}
