@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06152d">
+  <title>Rahmouni Anesthésie Pro</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand"><div class="brand-icon">✚</div><div><h1>RAHMOUNI <span>ANESTHÉSIE PRO</span></h1><small>Anesthésie · Réanimation · Tableau pédagogique</small></div></div>
+    <div class="top-meta"><span>🇩🇿 Algérie</span><span id="clock">--:--:--</span></div>
+  </header>
+
+  <main>
+    <section class="patient panel">
+      <div class="section-title">👤 Données du patient <span class="tag">SAISIE</span></div>
+      <div class="form-grid">
+        <label>Type de patient
+          <select id="patientType"><option value="adult">Adulte</option><option value="child">Enfant</option><option value="newborn">Nouveau-né</option><option value="preterm">Prématuré</option></select>
+        </label>
+        <label>Âge (années)
+          <input id="age" type="number" min="0" max="120" placeholder="Ex. 35">
+        </label>
+        <label>Poids (kg)
+          <input id="weight" type="number" min="0.1" step="0.1" placeholder="Ex. 70">
+        </label>
+        <label>Taille (cm)
+          <input id="height" type="number" min="1" step="0.1" placeholder="Ex. 175">
+        </label>
+        <label>Sexe
+          <select id="sex"><option value="male">Masculin</option><option value="female">Féminin</option></select>
+        </label>
+        <label>Pathologies / situations
+          <select id="conditions" multiple size="3" aria-label="Choisir une ou plusieurs pathologies">
+            <option>Diabète</option><option>Insuffisance rénale</option><option>Hémodialyse</option>
+            <option>Césarienne / grossesse</option><option>Hypertension artérielle</option><option>Insuffisance hépatique</option>
+            <option>Traumatisme crânien / HTIC</option><option>Coronarien / insuffisance cardiaque</option><option>Asthme / BPCO</option>
+            <option>Obésité / SAOS</option><option>Myasthénie</option><option>Sepsis / choc</option>
+            <option>Allergie connue</option><option>Risque d'hyperthermie maligne</option><option>Anticoagulants / antiagrégants</option>
+          </select>
+        </label>
+      </div>
+      <div class="actions"><button id="updateBtn" class="primary">Mettre à jour l’écran</button><button id="resetBtn" class="ghost">Réinitialiser</button></div>
+    </section>
+
+    <section class="monitor-grid">
+      <div class="vitals">
+        <div class="vital ecg"><div class="vital-label">ECG II <b>♥ FC</b></div><div class="wave green">〰〰⌁〰〰⌁〰〰⌁〰〰</div><div class="value">-- <small>bpm</small></div></div>
+        <div class="vital spo"><div class="vital-label">SpO₂</div><div class="wave cyan">〰〰〰〰〰〰〰〰</div><div class="value">-- <small>%</small></div></div>
+        <div class="vital etco"><div class="vital-label">EtCO₂</div><div class="wave yellow">▁▂▅▅▁▁▂▅▅▁▁▂▅</div><div class="value">-- <small>mmHg</small></div></div>
+        <div class="vital pressure"><div class="vital-label">TA (NIBP)</div><div class="value">--/-- <small>mmHg</small></div></div>
+        <div class="vital temp"><div class="vital-label">Température</div><div class="value">-- <small>°C</small></div></div>
+      </div>
+
+      <aside class="vent panel">
+        <div class="section-title">🫁 Ventilation <span class="tag">MODULE</span></div>
+        <div class="vent-content">
+          <div class="vent-line"><span>VT</span><strong>À valider</strong></div>
+          <div class="vent-line"><span>PEEP</span><strong>À définir</strong></div>
+          <div class="vent-line"><span>I / E</span><strong>À définir</strong></div>
+          <div class="vent-line"><span>FiO₂</span><strong>À définir</strong></div>
+          <div class="vent-line"><span>FR</span><strong>À définir</strong></div>
+          <div class="lungs">🫁</div>
+        </div>
+        <p class="hint">Aucun réglage ventilatoire n’est prescrit automatiquement. Évaluation clinique et protocole local indispensables.</p>
+      </aside>
+    </section>
+
+    <section class="lower-grid">
+      <div class="panel patient-summary">
+        <div class="section-title">Résumé patient</div>
+        <div id="summary" class="summary">Saisissez les données du patient puis cliquez sur « Mettre à jour l’écran ».</div>
+      </div>
+      <div class="panel medication">
+        <div class="section-title">💊 Médicaments — aide-mémoire</div>
+        <div class="drug-groups">
+          <article class="drug analgesic"><h3>ANALGÉSIQUES</h3><p>Fentanyl · Sufentanil · Morphine · Kétamine</p></article>
+          <article class="drug hypnotic"><h3>HYPNOTIQUES</h3><p>Propofol · Étomidate · Thiopental</p></article>
+          <article class="drug relaxant"><h3>CURARES</h3><p>Rocuronium · Atracurium · Cisatracurium</p></article>
+        </div>
+        <div id="medNotice" class="notice">Les médicaments ne sont pas classés ni dosés automatiquement. Les choix dépendent de l’examen, des traitements, des allergies, des fonctions d’organes et du protocole validé.</div>
+      </div>
+    </section>
+
+    <section class="panel alerts">
+      <div class="section-title">⚠️ Alertes & sécurité</div>
+      <p id="alertsText">Mode démonstration : les valeurs affichées sont fictives. Cette application ne surveille aucun patient réel.</p>
+    </section>
+  </main>
+  <footer>Rahmouni Anesthésie Pro · Prototype éducatif · Ne pas utiliser pour décider d’un soin réel.</footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
